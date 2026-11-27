@@ -1,0 +1,395 @@
+<title>yoriaiSEO LPO ワイヤーフレーム</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --surface:#F5F9FA;
+  --ink:#16272E; --ink-2:#5C6B72; --ink-3:#8699A1;
+  --line:#D3DEE3; --line-soft:#E6EEF1;
+  --navy:#12404F; --tint:#E8F1F5;
+  --red:#B3261E; --red-soft:#FBE9E7;
+  --green:#0F7B54; --green-soft:#E4F3EC;
+  --amber:#8A5A00; --amber-soft:#FFF4DB;
+  --wire:#EDF2F4; --wire-2:#DCE5E9; --wire-3:#C7D4DA;
+  --sans:"Zen Kaku Gothic New",-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  --mono:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#0D1518; --surface:#121D21;
+  --ink:#E7EFF2; --ink-2:#9FB3BC; --ink-3:#7A8C94;
+  --line:#27383E; --line-soft:#1C2A2F;
+  --navy:#8CC0D1; --tint:#17272D;
+  --red:#EC8276; --red-soft:#2C1A18;
+  --green:#5CC79A; --green-soft:#132A22;
+  --amber:#DCA94E; --amber-soft:#2A2113;
+  --wire:#17242A; --wire-2:#1F3037; --wire-3:#2C4049;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0D1518; --surface:#121D21;
+  --ink:#E7EFF2; --ink-2:#9FB3BC; --ink-3:#7A8C94;
+  --line:#27383E; --line-soft:#1C2A2F;
+  --navy:#8CC0D1; --tint:#17272D;
+  --red:#EC8276; --red-soft:#2C1A18;
+  --green:#5CC79A; --green-soft:#132A22;
+  --amber:#DCA94E; --amber-soft:#2A2113;
+  --wire:#17242A; --wire-2:#1F3037; --wire-3:#2C4049;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 72px}
+.mast{border-top:3px solid var(--navy);padding-block:18px 0}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+h1{font-size:clamp(25px,4.4vw,36px);line-height:1.25;font-weight:700;margin:10px 0 0;text-wrap:balance;letter-spacing:-.01em}
+.sub{color:var(--ink-2);font-size:14px;max-width:66ch;margin:12px 0 0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:12px;color:var(--ink-2)}
+.legend span.k{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:11px;border-radius:2px;display:inline-block}
+
+/* row = wireframe frame + annotation */
+.row{display:grid;grid-template-columns:375px 1fr;gap:26px;align-items:start;margin-top:30px;min-width:0}
+@media(max-width:860px){.row{grid-template-columns:1fr}}
+
+.frame{width:375px;max-width:100%;border:1px solid var(--line);border-radius:7px;background:var(--bg);overflow:hidden}
+.fh{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.fh .fn{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--navy);font-weight:700}
+.fh .fs{font-family:var(--mono);font-size:9.5px;color:var(--ink-3)}
+.pad{padding:16px 16px 20px}
+
+/* wireframe primitives */
+.b{background:var(--wire);border-radius:3px}
+.b2{background:var(--wire-2);border-radius:3px}
+.ph{background:var(--wire);border:1px dashed var(--wire-3);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-family:var(--mono);font-size:10px;letter-spacing:.06em}
+.eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--red);margin-bottom:7px}
+.wh{font-size:19px;font-weight:700;line-height:1.35;letter-spacing:-.01em;margin:0}
+.wh.sm{font-size:16px}
+.wt{font-size:11.5px;color:var(--ink-2);line-height:1.6;margin:7px 0 0}
+.btn{margin-top:13px;background:var(--navy);color:var(--bg);border-radius:5px;text-align:center;padding:11px 10px;font-size:13px;font-weight:700}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:10px;color:var(--ink-2);margin:3px 3px 0 0}
+.card{border:1px solid var(--line);border-radius:5px;padding:10px;margin-top:8px}
+.card .ct{font-size:12.5px;font-weight:700;line-height:1.4}
+.card .cd{font-size:10.5px;color:var(--ink-2);margin-top:4px;line-height:1.55}
+.step{display:flex;gap:9px;align-items:flex-start}
+.stepn{font-family:var(--mono);font-size:9px;color:var(--red);font-weight:700;padding-top:2px;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;align-items:center;margin-top:9px}
+.two .cell{border:1px solid var(--line);border-radius:4px;padding:8px 7px;text-align:center}
+.two .cell .lb{font-family:var(--mono);font-size:8.5px;color:var(--ink-3);letter-spacing:.06em}
+.two .cell .vl{font-size:11px;font-weight:700;margin-top:3px;line-height:1.45}
+.two .ar{color:var(--ink-3);font-size:13px}
+.qa{text-align:center;margin-top:9px}
+.qa .q{font-size:13px;font-weight:700}
+.qa .ar{color:var(--ink-3);font-size:12px;margin:5px 0}
+.qa .a{font-size:15px;font-weight:700;color:var(--navy);line-height:1.4}
+.acc{border:1px solid var(--line);border-radius:4px;padding:9px 10px;margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.acc .qt{font-size:11.5px;font-weight:500}
+.acc .pm{color:var(--ink-3);font-size:13px}
+.field{border:1px solid var(--line);border-radius:4px;padding:9px 10px;margin-top:6px;font-size:11px;color:var(--ink-3)}
+.sect-div{height:1px;background:var(--line-soft);margin:16px -16px}
+
+/* annotation */
+.ann{min-width:0;padding-top:2px}
+.ann h3{font-size:15px;font-weight:700;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;white-space:nowrap}
+.tag.ch{background:var(--red-soft);color:var(--red)}
+.tag.keep{background:var(--line-soft);color:var(--ink-3)}
+.tag.ask{background:var(--amber-soft);color:var(--amber)}
+.ann ul{margin:9px 0 0;padding-left:17px}
+.ann li{font-size:12.5px;line-height:1.65;margin:5px 0}
+.ann li b{font-weight:700}
+.del{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
+.ann .note{margin-top:9px;background:var(--tint);border-left:3px solid var(--navy);padding:8px 11px;border-radius:0 4px 4px 0;font-size:12px;color:var(--navy);line-height:1.6}
+.warn{margin-top:26px;border-left:3px solid var(--amber);background:var(--amber-soft);color:var(--amber);padding:12px 14px;border-radius:0 4px 4px 0;font-size:13px;line-height:1.7}
+.foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2);line-height:1.8}
+h2.sec{font-size:17px;font-weight:700;margin:44px 0 0;padding-bottom:9px;border-bottom:2px solid var(--navy)}
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <div class="kicker">yoriaiSEO ／ LPO ワイヤーフレーム ／ SP 375px ／ 2026.11.27</div>
+    <h1>LP改修ワイヤー｜9セクション構成は維持</h1>
+    <p class="sub">左が改修後のワイヤー、右が変更内容です。セクションの順序・点数・レイアウトは現行のまま、中身だけ差し替えます。Meta広告の流入はiPhoneが中心のため、SP（375px）基準で起こしています。対象は <span style="font-family:var(--mono);font-size:13px">yori-ai.com/lp-article/</span>。</p>
+    <div class="legend">
+      <span class="k"><span class="sw" style="background:var(--wire);border:1px dashed var(--wire-3)"></span>画像・ロゴの配置枠</span>
+      <span class="k"><span class="sw" style="background:var(--wire)"></span>テキストブロック</span>
+      <span class="k"><span class="sw" style="background:var(--navy)"></span>CTA</span>
+      <span class="k"><span class="tag ch">差し替え</span></span>
+      <span class="k"><span class="tag keep">変更なし</span></span>
+      <span class="k"><span class="tag ask">要確認</span></span>
+    </div>
+  </header>
+
+  <h2 class="sec">ワイヤーフレーム</h2>
+
+  <!-- 01 FV -->
+  <div class="row">
+    <div class="frame">
+      <div class="fh"><span class="fn">01 FIRST VIEW</span><span class="fs">375 × 520</span></div>
+      <div class="pad">
+        <div class="eyebrow">SEO運用ツール</div>
+        <p class="wh">検索流入を、<br>増やし続ける。</p>
+        <p class="wt">サイト診断から記事作成、順位改善まで。SEOでやることが、毎日出てきます。</p>
+        <div class="btn">3分でわかる資料を無料DL</div>
+        <div class="ph" style="height:150px;margin-top:13px">管理画面キャプチャ／動画</div>
+      </div>
+    </div>
+    <div class="ann">
+      <h3>ファーストビュー <span class="tag ch">差し替え</span></h3>
+      <ul>
+        <li>バッジ <span class="del">1記事300円　月100本量産*</span> → <b>SEO運用ツール</b></li>
+        <li>見出し <span class="del">AIで安く良記事を量産／費用対効果が合うSEO</span> → <b>検索流入を、増やし続ける。</b></li>
+        <li>サブ → <b>サイト診断から記事作成、順位改善まで。SEOでやることが、毎日出てきます。</b></li>
+        <li>注釈 <span class="del">※付与クレジットに対しAIライティング機能のみを使用した場合</span> → 削除</li>
+        <li>背景の動画・画像は、記事の生成画面ではなく<b>サイト診断の結果画面</b>に差し替え</li>
+      </ul>
+      <div class="note"><b>バッジで「SEO運用ツール」と何のサービスかを先に明示し、メインは機能ではなく成果（検索流入）で言い切ります。</b>サブで提供範囲を並べることで、何をしてくれるツールなのかが一読で分かる構成です。titleタグは「yoriaiSEO｜検索流入を増やすSEO運用ツール」へ差し替えます。</div>
+    </div>
+  </div>
+
+  <!-- 02 logos -->
+  <div class="row">
+    <div class="frame">
+      <div class="fh"><span class="fn">02 LOGOS</span><span class="fs">375 × 110</span></div>
+      <div class="pad">
+        <div class="ph" style="height:26px">BOXIL SaaS AWARD バッジ</div>
+        <p class="wt" style="text-align:center;font-size:10px">導入企業様（一部）</p>
+        <div style="display:flex;gap:6px;margin-top:5px">
+          <div class="ph" style="height:30px;flex:1">ロゴ</div><div class="ph" style="height:30px;flex:1">ロゴ</div><div class="ph" style="height:30px;flex:1">ロゴ</div><div class="ph" style="height:30px;flex:1">ロゴ</div>
+        </div>
+      </div>
+    </div>
+    <div class="ann">
+      <h3>導入企業ロゴ <span class="tag keep">変更なし</span></h3>
+      <ul><li>権威性として機能しているため、そのまま。</li></ul>
+    </div>
+  </div>
+
+  <!-- 03 pain -->
+  <div class="row">
+    <div class="frame">
+      <div class="fh"><span class="fn">03 PAIN</span><span class="fs">375 × 340</span></div>
+      <div class="pad">
+        <p class="wh sm" style="text-align:center">こんなお悩み<br>ありませんか？</p>
+        <div class="card"><div class="ct">順位が落ちたことに気づけない</div></div>
+        <div class="card"><div class="ct">どのページから直せばいいか分からない</div></div>
+        <div class="card"><div class="ct">直し方が分からず、手が止まる</div></div>
+        <div class="card"><div class="ct">記事を増やしても順位が上がらない</div></div>
+      </div>
+    </div>
+    <div class="ann">
+      <h3>こんなお悩みありませんか？ <span class="tag ch">全面差し替え</span></h3>
+      <ul>
+        <li><span class="del">良記事を書くと時間がかかる</span> → <b>順位が落ちたことに気づけない</b></li>
+        <li><span class="del">SEO記事の作り方が分からない</span> → <b>どのページから直せばいいか分からない</b></li>
+        <li><span class="del">外注すると1本5万円もかかる</span> → <b>直し方が分からず、手が止まる</b></li>
+        <li><span class="del">費用対効果が合わない</span> → <b>記事を増やしても順位が上がらない</b></li>
+      </ul>
+      <div class="note">「1本5万円もかかる」が価格比較の入口になっています。悩みを価格から運用に移すことで、次のSOLUTIONから価格比較を外せます。4つ目は記事量産そのものへの違和感を先に置く役割です。</div>
+    </div>
+  </div>
+
+  <!-- 04 solution -->
+  <div class="row">
+    <div class="frame">
+      <div class="fh"><span class="fn">04 SOLUTION</span><span class="fs">375 × 290</span></div>
+      <div class="pad">
+        <div class="eyebrow">SOLUTION</div>
+        <p class="wh sm">yoriaiSEO なら<br>やることが、毎日出てくる</p>
+        <div class="two">
+          <div class="cell"><div class="lb">BEFORE</div><div class="vl">何を直すか<br>分からない</div></div>
+          <div class="ar">→</div>
+          <div class="cell" style="border-color:var(--green)"><div class="lb">AFTER</div><div class="vl">直す場所と<br>直し方が出る</div></div>
+        </div>
+        <div class="two">
+          <div class="cell"><div class="lb">BEFORE</div><div class="vl">落ちたことに<br>気づかない</div></div>
+          <div class="ar">→</div>
+          <div class="cell" style="border-color:var(--green)"><div class="lb">AFTER</div><div class="vl">落ちたら<br>通知が来る</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ann">
+      <h3>SOLUTION <span class="tag ch">全面差し替え</span></h3>
+      <ul>
+        <li>見出し <span class="del">ノウハウ不要で簡単に／1/150の価格で／プロ品質の記事を量産</span> → <b>やることが、毎日出てくる</b></li>
+        <li>比較軸 <span class="del">Before 1本5万円で外注 → After 1本300円でAIが作成</span> → <b>運用の状態で比較</b>（2段）</li>
+      </ul>
+      <div class="note">300円の最大露出箇所です。Before／Afterの枠組みはそのまま使えるので、比較する軸だけ「価格」から「運用の状態」に入れ替えます。デザイン改修は最小で済みます。</div>
+    </div>
+  </div>
+
+  <!-- 05 features -->
+  <div class="row">
+    <div class="frame">
+      <div class="fh"><span class="fn">05 FEATURES</span><span class="fs">375 × 620</span></div>
+      <div class="pad">
+        <div class="eyebrow">FEATURES</div>
+        <p class="wh sm">yoriaiSEO で<br>できること</p>
+        <p class="wt">分析して終わりではなく、次に何をするかまで出ます。</p>
+        <div class="card">
+          <div class="step"><span class="stepn">STEP 01</span><div><div class="ct">サイト診断</div><div class="cd">サイト全体から、直す場所が見つかる。記事だけでなくサービスページ・料金ページまで診断し、改善箇所を件数で提示。</div></div></div>
+          <div class="ph" style="height:86px;margin-top:8px">実画面：サイト診断結果</div>
+        </div>
+        <div class="card">
+          <div class="step"><span class="stepn">STEP 02</span><div><div class="ct">順位改善の指示書</div><div class="cd">どう直すかまで、具体的に出る。ページごとに改善項目を提示し、そのまま作業に移せる。</div></div></div>
+          <div class="ph" style="height:86px;margin-top:8px">実画面：改善の指示書</div>
+        </div>
+        <div class="card">
+          <div class="step"><span class="stepn">STEP 03</span><div><div class="ct">順位計測と通知</div><div class="cd">落ちたら、気づける。毎日自動で順位を追跡し、下落時に通知。</div></div></div>
+          <div class="ph" style="height:86px;margin-top:8px">実画面：順位推移と通知</div>
+        </div>
+        <p class="wt" style="margin-top:12px;font-weight:700;color:var(--ink)">他にもこんな機能が！</p>
+        <div>
+          <span class="chip">AIライティング</span><span class="chip">競合分析</span><span class="chip">キーワード調査</span><span class="chip">被リンク分析</span><span class="chip">ページ診断</span><span class="chip">よりあいエージェント</span>
+        </div>
+        <div class="btn">3分でわかる資料を無料DL</div>
+      </div>
+    </div>
+    <div class="ann">
+      <h3>FEATURES <span class="tag ch">3ステップ入れ替え</span></h3>
+      <ul>
+        <li><span class="del">Step01 競合分析</span> → <b>Step01 サイト診断</b></li>
+        <li><span class="del">Step02 AIライティング（1記事あたり約300円で量産可能）</span> → <b>Step02 順位改善の指示書</b></li>
+        <li><span class="del">Step03 順位計測</span> → <b>Step03 順位計測と通知</b></li>
+        <li>AIライティングと競合分析は<b>「他にもこんな機能が！」の枠へ移動</b>。よりあいエージェントを追加</li>
+      </ul>
+      <div class="note">変更の本体です。この3ステップは動画CRの製品説明ブロック（0:14〜0:28）と同じ内容にしてあるので、広告で見た内容とLPが一致します。実画面キャプチャ4点が必要なのもここです。</div>
+    </div>
+  </div>
+
+  <!-- 06 how it works -->
+  <div class="row">
+    <div class="frame">
+      <div class="fh"><span class="fn">06 HOW IT WORKS</span><span class="fs">375 × 620</span></div>
+      <div class="pad">
+        <div class="eyebrow">HOW IT WORKS</div>
+        <p class="wh sm">記事は、どうやって<br>できるのか</p>
+        <p class="wt">ゼロから書かせるのではなく、競合上位ページの分析結果をもとに構成を組みます。</p>
+        <div class="card"><div class="step"><span class="stepn">01</span><div><div class="ct">サイトを登録する</div><div class="cd">自社サイトを登録すると、事業内容がAIのコンテキストになります。記事ごとに説明する必要はありません。</div></div></div></div>
+        <div class="card"><div class="step"><span class="stepn">02</span><div><div class="ct">狙うキーワードを決める</div><div class="cd">競合分析が、上位を取れそうなキーワードを提示。どれを狙うか選ぶだけです。</div></div></div></div>
+        <div class="card"><div class="step"><span class="stepn">03</span><div><div class="ct">競合上位を分析して構成を作る</div><div class="cd">上位表示されているページを分析し、検索意図に沿った見出し構成を設計します。</div></div></div></div>
+        <div class="card"><div class="step"><span class="stepn">04</span><div><div class="ct">本文を生成する（最短1分）</div><div class="cd">設計した構成に沿って、AIが本文を作成します。</div></div></div></div>
+        <div class="ph" style="height:92px;margin-top:10px">実画面：記事の生成フロー</div>
+        <div class="card" style="border-color:var(--green);margin-top:11px">
+          <div class="ct" style="color:var(--green)">AIが書いても上位に出る理由</div>
+          <div class="cd">検索エンジンが見ているのは「誰が書いたか」ではなく「読者にとって価値があるか」。競合上位の分析結果を構成に反映しているため、検索意図に応える記事になります。</div>
+          <div class="ct" style="margin-top:8px">記事の半分以上が10位以内</div>
+        </div>
+      </div>
+    </div>
+    <div class="ann">
+      <h3>記事は、どうやってできるのか <span class="tag ch">新規追加</span></h3>
+      <ul>
+        <li>FEATURESで記事作成を補助枠に下げたため、<b>「で、記事はどう作るの？」が宙に浮きます</b>。検討者が必ず引っかかる箇所なので、1セクション設けて先に潰します。</li>
+        <li>内容は現行LPと11/26に共有いただいた仕様から取得しています（競合分析 → 構成設計 → 本文生成、最短1分、サイト登録が記事のコンテキストになる）。</li>
+        <li>BRIDGEにあった<b>「AI記事って上がらないんでしょ？」の反論処理と「記事の半分以上が10位以内」を、こちらへ移動</b>しました。作り方を見せた直後に置くのが最も効きます。</li>
+      </ul>
+      <div class="note"><b>要確認：</b>生成した記事の公開フロー（CMS連携があるのか、コピーして貼るのか）が分かっていません。ここが書けると「作ってから公開まで」が1本で繋がるので、教えていただけると04の説明を厚くできます。</div>
+    </div>
+  </div>
+
+  <!-- 07 bridge -->
+  <div class="row">
+    <div class="frame">
+      <div class="fh"><span class="fn">07 BRIDGE</span><span class="fs">375 × 290</span></div>
+      <div class="pad">
+        <div class="qa">
+          <div class="q">でも、ツールを入れただけでは<br>変わらないのでは？</div>
+          <div class="ar">▼</div>
+          <p class="wt">yoriaiSEOが出すのは、分析結果ではなく</p>
+          <div class="a">次に直す場所</div>
+          <div class="ar">▼</div>
+          <p class="wt">毎日の順位計測から、落ちたページと<br>改善項目を自動で提示します。</p>
+        </div>
+        <div class="card" style="text-align:center;margin-top:11px">
+          <div class="ct" style="color:var(--green)">検索流入 1日40 → 600件</div>
+          <div class="cd">株式会社アーツビー</div>
+        </div>
+      </div>
+    </div>
+    <div class="ann">
+      <h3>BRIDGE <span class="tag ch">論点を差し替え</span></h3>
+      <ul>
+        <li>問い <span class="del">でも、AI記事って上がらないんでしょ？</span> → <b>でも、ツールを入れただけでは変わらないのでは？</b></li>
+        <li>答え <span class="del">検索エンジンが見ているのは「誰が書いたか」ではなく「読者にとって価値があるか」</span> → <b>出るのは分析結果ではなく「次に直す場所」</b></li>
+        <li>実績 <span class="del">記事の半分以上が10位以内</span> → <b>検索流入 1日40 → 600件</b>（流入の実績に寄せる）</li>
+      </ul>
+      <div class="note">記事を主役から外すと「AI記事は上がるのか」という反論処理が宙に浮きます。潰すべき不安が「入れても使いこなせないのでは」に変わるため、論点ごと差し替えます。</div>
+    </div>
+  </div>
+
+  <!-- 07 results -->
+  <div class="row">
+    <div class="frame">
+      <div class="fh"><span class="fn">07 RESULTS</span><span class="fs">375 × 330</span></div>
+      <div class="pad">
+        <div class="eyebrow">RESULTS</div>
+        <p class="wh sm">様々な業種で<br>選ばれています</p>
+        <div class="card"><div class="ph" style="height:56px">事例画像</div><div class="ct" style="margin-top:7px">検索流入 1日40→600</div><div class="cd">株式会社アーツビー／制作会社</div></div>
+        <div class="card"><div class="ph" style="height:56px">事例画像</div><div class="ct" style="margin-top:7px">クリック数 2.6倍、表示回数 3.3倍</div><div class="cd">株式会社Ving／マーケティング</div></div>
+      </div>
+    </div>
+    <div class="ann">
+      <h3>RESULTS <span class="tag keep">変更なし</span></h3>
+      <ul><li>3社の事例はいずれも流入・クリック数の改善が主語で、単価訴求に依存していません。そのまま使えます。</li></ul>
+    </div>
+  </div>
+
+  <!-- 08 faq -->
+  <div class="row">
+    <div class="frame">
+      <div class="fh"><span class="fn">08 FAQ</span><span class="fs">375 × 250</span></div>
+      <div class="pad">
+        <p class="wh sm" style="text-align:center">よくあるご質問</p>
+        <div class="acc"><span class="qt">設問1（現状を確認中）</span><span class="pm">＋</span></div>
+        <div class="acc"><span class="qt">設問2（現状を確認中）</span><span class="pm">＋</span></div>
+        <div class="acc"><span class="qt">設問3（現状を確認中）</span><span class="pm">＋</span></div>
+        <div class="acc"><span class="qt">設問4（現状を確認中）</span><span class="pm">＋</span></div>
+      </div>
+    </div>
+    <div class="ann">
+      <h3>FAQ <span class="tag ask">要確認</span></h3>
+      <ul>
+        <li>設問がページ上で折りたたまれているため取得できていません。</li>
+        <li>「1記事いくらですか」「何本まで作れますか」のような<b>単価・本数の設問があれば差し替えが必要</b>です。</li>
+        <li>現設問の一覧をいただければ、診断・指示書まわりの設問案を出します。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 09 cta -->
+  <div class="row">
+    <div class="frame">
+      <div class="fh"><span class="fn">09 CTA</span><span class="fs">375 × 390</span></div>
+      <div class="pad">
+        <p class="wh sm" style="text-align:center">月3万円。<br>SEOの打ち手が、毎日出てくる。</p>
+        <p class="wt" style="text-align:center">3分でわかる資料を無料DL</p>
+        <div class="field">Q1 現在の課題</div>
+        <div class="field">Q2 サイトURL</div>
+        <div class="field">Q3 無料トライアル希望</div>
+        <div class="field">会社名</div>
+        <div class="field">氏名</div>
+        <div class="field">メールアドレス</div>
+        <div class="field">電話番号</div>
+        <div class="btn">無料で資料をダウンロード</div>
+      </div>
+    </div>
+    <div class="ann">
+      <h3>CTA <span class="tag ch">コピーのみ差し替え</span></h3>
+      <ul>
+        <li>見出し <span class="del">月3万円で費用対効果が合うSEO</span> → <b>月3万円。SEOの打ち手が、毎日出てくる。</b></li>
+        <li>フォーム項目・ボタン文言は<b>変更なし</b>（現行7項目のまま）</li>
+      </ul>
+      <div class="note">「月3万円」は残します。1記事300円のような単価訴求ではなく価格の開示で、資金力の低い層を弾くフィルターとしても効いているためです。</div>
+    </div>
+  </div>
+
+  <div class="warn"><b>Figmaについて。</b>接続は確認できましたが、ログイン中のアカウント（joichiro / 田中譲一朗's team）のシートが <b>View権限</b>のため、こちらからFigmaファイルの作成・編集ができませんでした。Edit権限のシートに変更いただくか、編集可能なファイルを共有いただければ、このワイヤーをFigmaに起こします。</div>
+
+  <p class="foot">
+    <b>実装時に潰す文言：</b>titleタグ／FVバッジ／FV注釈／悩み3つ目「外注すると1本5万円」／SOLUTION見出し「1/150の価格で」／SOLUTIONのBefore・After／FEATURES Step02「1記事あたり約300円」／OGP画像と構造化データ（要確認）。これで300円の露出はゼロになります。<br>
+    <b>必要な素材：</b>実画面キャプチャ4点（サイト診断結果／順位改善の指示書／順位推移と下落通知／よりあいエージェント）。動画の絵コンテと共通で使います。<br>
+    <b>連動している資料：</b>動画の絵コンテ側と製品説明の4機能を揃えてあります。片方だけ変えると広告とLPで言っていることがずれるため、同時に反映してください。
+  </p>
+</div>
